@@ -1,0 +1,180 @@
+{% extends "base.html" %} {% block title %}Informasi Penyakit{% endblock %} {%
+block content %}
+<!--begin::App Content Header-->
+<div class="app-content-header">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    <!--begin::Row-->
+    <div class="row">
+      <div class="col-sm-6">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/index">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Informasi Penyakit
+          </li>
+        </ol>
+      </div>
+    </div>
+    <!--end::Row-->
+  </div>
+  <!--end::Container-->
+</div>
+<!--end::App Content Header-->
+<!--begin::App Content-->
+<div class="app-content">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    
+    <!-- Normal Teeth -->
+    <div class="card card-success card-outline mb-2">
+      <!--begin::Header-->
+      <div class="card-header">
+        <div class="card-title">Penjelasan Gigi Normal</div>
+      </div>
+      <!--end::Header-->
+      <!--begin::Body-->
+      <div class="card-body d-md-flex align-items-md-start">
+        <!-- Image -->
+        <img
+          src="{{ url_for('static', filename='normal.jpeg') }}"
+          alt="Normal Teeth Image"
+          class="img-thumbnail me-4"
+          style="width: 200px; height: auto"
+        />
+        <!-- Text -->
+        <p>
+          Gigi normal adalah gigi yang dalam kondisi sehat dan bebas dari
+          masalah kesehatan atau kerusakan. Beberapa ciri umum gigi normal
+          biasanya memiliki warna putih alami, bisa sedikit kekurangan karena
+          lapisan dentin yang berada di bawah enamel (lapisan terluar gigi).
+          Tidak ada noda yang mencolok akibat makanan, minuman, atau kebiasaan
+          buruk seperti merokok.
+        </p>
+      </div>
+      <!--end::Body-->
+    </div>
+
+    <!-- Gingivitis -->
+    <div class="card card-warning card-outline mb-2">
+      <!--begin::Header-->
+      <div class="card-header">
+        <div class="card-title">Penjelasan Gingivitis</div>
+      </div>
+      <!--end::Header-->
+      <!--begin::Body-->
+      <div class="card-body d-md-flex align-items-md-start">
+        <!-- Image -->
+        <img
+          src="{{ url_for('static', filename='gingivitis.jpg') }}"
+          alt="Gingivitis Image"
+          class="img-thumbnail me-4"
+          style="width: 200px; height: auto"
+        />
+        <!-- Text -->
+        <p>
+          Gingivitis adalah peradangan pada gusi (gingiva) yang menyebabkan
+          perubahan warna, bengkak, dan perdarahan. Kondisi ini sering
+          disebabkan oleh kebersihan mulut yang buruk dan bisa menjadi indikasi
+          masalah kesehatan yang lebih serius jika tidak segera ditangani.
+        </p>
+      </div>
+      <!--end::Body-->
+    </div>
+
+    <!-- Caries -->
+    <div class="card card-danger card-outline mb-2">
+      <!--begin::Header-->
+      <div class="card-header">
+        <div class="card-title">Penjelasan Caries (Karies Gigi)</div>
+      </div>
+      <!--end::Header-->
+      <!--begin::Body-->
+      <div class="card-body d-md-flex align-items-md-start">
+        <!-- Image -->
+        <img
+          src="{{ url_for('static', filename='caries.jpg') }}"
+          alt="Caries Image"
+          class="img-thumbnail me-4"
+          style="width: 200px; height: auto"
+        />
+        <!-- Text -->
+        <p>
+          Caries atau karies gigi adalah kerusakan pada struktur gigi yang disebabkan oleh 
+          asam yang diproduksi bakteri dari sisa makanan, terutama gula dan karbohidrat. 
+          Proses ini menyebabkan terbentuknya lubang (kavitas) pada gigi. Jika tidak ditangani, 
+          karies dapat menyebar ke lapisan gigi yang lebih dalam, menyebabkan rasa sakit, 
+          infeksi, bahkan kehilangan gigi.
+        </p>
+      </div>
+      <!--end::Body-->
+    </div>
+
+    <!-- Penyebab -->
+    <div class="card card-info card-outline mb-2">
+      <!--begin::Header-->
+      <div class="card-header">
+        <div class="card-title">Penyebab Penyakit Gigi</div>
+      </div>
+      <!--end::Header-->
+      <!--begin::Body-->
+      <div class="card-body">
+        <h6 class="text-warning"><strong>Gingivitis:</strong></h6>
+        <ol>
+          <li>Kotoran gigi dan plak yang menumpuk.</li>
+          <li>Kurangnya perawatan gigi yang baik.</li>
+          <li>Konsumsi makanan manis dan bergula tinggi.</li>
+          <li>Merokok.</li>
+          <li>Penyakit sistemik seperti diabetes.</li>
+        </ol>
+
+        <h6 class="text-danger mt-3"><strong>Caries:</strong></h6>
+        <ol>
+          <li>Konsumsi makanan dan minuman manis berlebihan.</li>
+          <li>Jarang menyikat gigi atau kebersihan mulut yang buruk.</li>
+          <li>Kurangnya asupan fluoride.</li>
+          <li>Mulut kering (xerostomia) yang mengurangi air liur.</li>
+          <li>Bakteri Streptococcus mutans yang menghasilkan asam.</li>
+        </ol>
+      </div>
+      <!--end::Body-->
+    </div>
+
+    <!-- Penanganan -->
+    <div class="card card-primary card-outline mb-2">
+      <!--begin::Header-->
+      <div class="card-header">
+        <div class="card-title">Penanganan Penyakit Gigi</div>
+      </div>
+      <!--end::Header-->
+      <!--begin::Body-->
+      <div class="card-body">
+        <h6 class="text-warning"><strong>Gingivitis:</strong></h6>
+        <ol>
+          <li>Membersihkan gigi secara rutin (minimal 2x sehari).</li>
+          <li>Kebersihan gigi yang baik (kebersihan mulut).</li>
+          <li>Hindari merokok.</li>
+          <li>Kurangi konsumsi gula.</li>
+          <li>
+            Lakukan pengobatan medis jika gingivitis sudah parah atau tidak
+            membaik setelah dibersihkan.
+          </li>
+        </ol>
+
+        <h6 class="text-danger mt-3"><strong>Caries:</strong></h6>
+        <ol>
+          <li>Tambal gigi untuk menutup lubang yang terbentuk.</li>
+          <li>Fluoride treatment untuk memperkuat enamel gigi.</li>
+          <li>Root canal (perawatan saluran akar) untuk karies yang dalam.</li>
+          <li>Pencabutan gigi jika kerusakan sudah sangat parah.</li>
+          <li>Kurangi konsumsi makanan manis dan berkumur setelah makan.</li>
+          <li>Gunakan pasta gigi yang mengandung fluoride.</li>
+        </ol>
+      </div>
+      <!--end::Body-->
+    </div>
+
+  </div>
+  <!--end::Container-->
+</div>
+<!--end::App Content-->
+{% endblock %}

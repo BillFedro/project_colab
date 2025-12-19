@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Deteksi Penyakit{% endblock %}
+{% block content %}
+
+<div class="app-content-header">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-6">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/index">Home</a></li>
+          <li class="breadcrumb-item active">Deteksi Penyakit</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app-content">
+  <div class="container-fluid">
+
+    <!-- INFO PENYAKIT -->
+    <div class="card card-info card-outline mb-3">
+      <div class="card-header">
+        <h5 class="card-title">
+          <i class="bi bi-info-circle"></i>
+          Jenis Penyakit Gigi Yang Dapat Dideteksi
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-md-4 mb-3">
+            <div class="border rounded p-3">
+              <img src="{{ url_for('static', filename='caries.jpg') }}" class="img-thumbnail mb-2" style="max-height:150px;">
+              <h6 class="text-danger"><strong>Caries</strong></h6>
+              <p class="small text-muted">Kerusakan gigi akibat bakteri</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="border rounded p-3">
+              <img src="{{ url_for('static', filename='gingivitis.jpg') }}" class="img-thumbnail mb-2" style="max-height:150px;">
+              <h6 class="text-warning"><strong>Gingivitis</strong></h6>
+              <p class="small text-muted">Radang gusi akibat plak</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="border rounded p-3">
+              <img src="{{ url_for('static', filename='normal.jpeg') }}" class="img-thumbnail mb-2" style="max-height:150px;">
+              <h6 class="text-success"><strong>Normal</strong></h6>
+              <p class="small text-muted">Gigi sehat</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="card card-warning card-outline mb-2">
+      <div class="card-body">
+
+        <form method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <!-- PILIH MODEL -->
+          <div class="mb-3">
+            <label class="form-label">Pilih Model</label>
+            <select name="model_name" class="form-select" required>
+              <option value="" disabled selected>-- Pilih Model --</option>
+              {% for name in model_names %}
+                <option value="{{ name }}">{{ name }}</option>
+              {% endfor %}
+            </select>
+            <div class="form-text">
+              Mode aktif: <strong>Dummy CNN 3 Class (Testing)</strong>
+            </div>
+          </div>
+
+          <!-- FILE -->
+          <div class="mb-3">
+            <label class="form-label">Pilih Gambar</label>
+            <input type="file" name="file" id="file" class="form-control"
+                   onchange="previewAndValidateImage()" required>
+            <div class="form-text">
+              png / jpg / jpeg – hanya gambar gigi
+            </div>
+          </div>
+
+          <img id="preview" style="max-width:160px;display:none" class="rounded">
+          <div id="validationMessage" class="alert mt-2" style="display:none"></div>
+
+          <div class="mt-3">
+            <button type="submit" id="submitUploadBtn"
+                    class="btn btn-warning text-white" disabled>
+              <i class="bi bi-search"></i> Deteksi
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- HASIL -->
+    <div class="card card-warning card-outline mb-2">
+      <div class="card-header">
+        <div class="card-title">Hasil Deteksi</div>
+      </div>
+      <div class="card-body text-center">
+
+        {% if result %}
+          <p><strong>Model digunakan:</strong> {{ selected_model or 'Dummy CNN 3 Class' }}</p>
+
+          <img src="{{ url_for('static', filename=result_image_path) }}"
+               class="img-thumbnail mb-3">
+
+          <h3>
+            {% if result == 'Caries' %}
+              <span class="text-danger">{{ result }}</span>
+            {% elif result == 'Gingivitis' %}
+              <span class="text-warning">{{ result }}</span>
+            {% else %}
+              <span class="text-success">{{ result }}</span>
+            {% endif %}
+          </h3>
+
+          <p class="mt-3">
+            <strong>Confidence Normal:</strong>
+            {{ confidence_score_normal | round(2) }}%<br>
+
+            <strong>Confidence Gingivitis:</strong>
+            {{ confidence_score_gingivitis | round(2) }}%<br>
+
+            <strong>Confidence Caries:</strong>
+            {{ confidence_score_caries | round(2) }}%
+          </p>
+
+        {% else %}
+          Tidak Ada Data, Silahkan Lakukan Deteksi!
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+async function previewAndValidateImage() {
+  const file = document.getElementById("file").files[0];
+  const preview = document.getElementById("preview");
+  const msg = document.getElementById("validationMessage");
+  const btn = document.getElementById("submitUploadBtn");
+
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    preview.src = e.target.result;
+    preview.style.display = "block";
+    msg.className = "alert alert-success";
+    msg.innerHTML = "Gambar diterima (dummy mode)";
+    msg.style.display = "block";
+    btn.disabled = false;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+
+{% endblock %}

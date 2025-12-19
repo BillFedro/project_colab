@@ -1,0 +1,99 @@
+{% extends "base.html" %} 
+{% block title %}Dashboard{% endblock %} 
+{% block content %}
+<!--begin::App Content Header-->
+<div class="app-content-header">
+  <!--begin::Container-->
+  <div class="container-fluid">
+        
+    <!--begin::Row-->
+    <div class="row">
+      <div class="col-sm-6">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/index">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+      </div>
+    </div>
+    <!--end::Row-->
+  </div>
+  <!--end::Container-->
+</div>
+<!--end::App Content Header-->
+
+<!--begin::App Content-->
+<div class="app-content">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    <div class="alert alert-primary text-center" role="alert">
+      <strong>Selamat Datang Di Sistem Deteksi Penyakit Gigi - Solusi Cerdas Untuk Kesehatan Gigi Anda</strong>
+    </div>
+    <!--begin::Row-->
+    <div class="row">
+      <!--begin::Col-->
+      <div class="col-lg-3 col-6">
+        <!--begin::Small Box Widget 4-->
+        <div class="small-box bg-warning text-white">
+          <div class="inner">
+            <h3>+</h3>
+            <p>Deteksi Penyakit</p>
+          </div>
+          <svg
+            class="small-box-icon"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"
+            />
+          </svg>
+          <a
+            href="/deteksi"
+            class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+          >
+            Selengkapnya <i class="bi bi-link-45deg"></i>
+          </a>
+        </div>
+        <!--end::Small Box Widget 4-->
+      </div>
+      <!--end::Col-->
+      <div class="col-lg-3 col-6">
+        <!--begin::Small Box Widget 2-->
+        <div class="small-box text-bg-success">
+          <div class="inner">
+            <h3>3</sup></h3>
+            <p>Informasi Penyakit</p>
+          </div>
+          <svg
+            class="small-box-icon"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"
+            />
+            <path
+              d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
+            />
+          </svg>
+          <a
+            href="/informasi"
+            class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+          >
+            Selengkapnya <i class="bi bi-link-45deg"></i>
+          </a>
+        </div>
+        <!--end::Small Box Widget 2-->
+      </div>
+      <!--end::Col-->
+    </div>
+    <!--end::Row-->
+  </div>
+  <!--end::Container-->
+</div>
+<!--end::App Content-->
+{% endblock %}

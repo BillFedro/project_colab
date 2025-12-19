@@ -1,0 +1,195 @@
+{% extends "base.html" %} {% block title %}Profil{% endblock %} {% block
+content %}
+<!--begin::App Content Header-->
+<div class="app-content-header">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    <!--begin::Row-->
+    <div class="row">
+      <div class="col-sm-6">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/index">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Profil</li>
+        </ol>
+      </div>
+    </div>
+    <!--end::Row-->
+  </div>
+  <!--end::Container-->
+</div>
+<!--end::App Content Header-->
+
+<!--begin::App Content-->
+<div class="app-content">
+  <!--begin::Container-->
+  <div class="container-fluid">
+    <div class="card card-primary card-outline mb-2">
+      <div class="card-header">
+        <div class="card-title">Edit Profil</div>
+      </div>
+      <!--begin::Form-->
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <!-- Display the current profile picture or default -->
+        <div class="card-body">
+
+          <div class="input-group mb-2">
+            <img
+              id="profile-preview"
+              src="{{
+      url_for(
+        'static',
+        filename=user['foto'] if user['foto'] else 'user.png',
+      )
+    }}"
+              alt="Profile Picture"
+              style="max-width: 160px"
+              class="rounded"
+            />
+          </div>
+
+          <!-- File input to upload a new profile picture -->
+          <div class="input-group mb-2">
+            <label class="input-group-text"><i class="bi bi-image"></i></label>
+              <input
+              type="file"
+              class="form-control"
+              id="inputGroupFile02"
+              placeholder="Foto Profil"
+              name="file"
+              accept="image/*"
+              onchange="previewImage(event)"
+            />
+          </div>
+
+          <div class="input-group mb-2">
+            <div class="input-group-text">
+              <span class="bi bi-person"></span>
+            </div>
+            <div class="form-floating">
+              <input
+                id="editFullName"
+                name="nama"
+                type="text"
+                class="form-control"
+                placeholder="Nama Lengkap"
+                value="{{ user['nama'] }}"
+                required
+              />
+              <label for="editFullName">Nama Lengkap</label>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="input-group mb-2">
+            <div class="input-group-text">
+              <span class="bi bi-envelope"></span>
+            </div>
+            <div class="form-floating">
+              <input
+                id="editEmail"
+                name="email"
+                type="email"
+                class="form-control"
+                placeholder="Email"
+                value="{{ user['email'] }}"
+                required
+              />
+              <label for="editEmail">Email</label>
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="input-group mb-2">
+            <div class="input-group-text">
+              <span class="bi bi-at"></span>
+            </div>
+            <div class="form-floating">
+              <input
+                id="editUsername"
+                name="username"
+                type="text"
+                class="form-control"
+                placeholder="Username"
+                value="{{ user['username'] }}"
+                required
+              />
+              <label for="editUsername">Username</label>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="input-group mb-2">
+            <div class="input-group-text">
+              <span class="bi bi-lock"></span>
+            </div>
+            <div class="form-floating">
+              <input
+                id="editPassword"
+                name="password"
+                type="password"
+                class="form-control"
+                placeholder="Password"
+              />
+              <label for="editPassword"
+                >Password (isi jika mengubah password)</label
+              >
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card-footer">
+          <button type="reset" class="btn btn-danger" onclick="resetPreview()">
+            <i class="bi bi-arrow-clockwise"></i> Reset
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-floppy"></i> Simpan
+          </button>
+        </div>
+      </form>
+
+      <script>
+        // Function to preview the image before submitting
+        function previewImage(event) {
+          const file = event.target.files[0]; // Get the selected file from the event
+          const reader = new FileReader(); // Create a FileReader object
+
+          reader.onloadend = function () {
+            // Once the file is loaded, update the image source to show the preview
+            document.getElementById("profile-preview").src = reader.result;
+          };
+
+          if (file) {
+            reader.readAsDataURL(file); // Read the file as a data URL (base64 encoded)
+          }
+        }
+
+        // Function to reset the preview image to the current or default one
+        function resetPreview() {
+          const currentImage =
+            "{{ url_for('static', filename=user['foto'] if user['foto'] else 'user.png') }}";
+
+          // Set the preview image source to the current or default image
+          document.getElementById("profile-preview").src = currentImage;
+
+          // Reset the file input value so the user can upload a new image
+          document.getElementById("inputGroupFile02").value = "";
+        }
+
+        // To handle initial image preview on page load if needed
+        window.addEventListener("load", resetPreview);
+
+        // Attach event listener to the file input to handle image selection
+        document
+          .getElementById("inputGroupFile02")
+          .addEventListener("change", previewImage);
+      </script>
+
+      <!--end::Form-->
+    </div>
+  </div>
+  <!--end::Container-->
+</div>
+<!--end::App Content-->
+{% endblock %}
